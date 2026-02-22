@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'myapp/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/font-awesome.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/Myshop.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/owl-carousel.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/lightbox.css' %}">
+</head>
+
+<body>
+    <header class="header-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <a href="{% url 'index' %}" class="logo">
+                            <img src="{% static 'myapp/images/logo.png' %}" alt="Logo">
+                        </a>
+                        <ul class="nav">
+                            <li><a href="{% url 'index' %}">Home</a></li>
+                            <li><a href="{% url 'men' %}">Men</a></li>
+                            <li><a href="{% url 'women' %}">Women</a></li>
+                            <li><a href="{% url 'kids' %}">Kids</a></li>
+                            <li class="submenu"><a href="#">Pages</a>
+                                <ul class="no-bullets">
+                                    <li><a href="{% url 'about' %}">About us</a></li>
+                                    <li><a href="{% url 'products' %}">Products</a></li>
+                                    <li><a href="{% url 'contact' %}">Contact us</a></li>
+                                </ul>
+                            </li>
+                            <li class="submenu">
+                                <a href="#">Features</a>
+                                <ul class="no-bullets">
+                                    {% if user.is_authenticated %}
+                                        <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                                        <li><a href="{% url 'logout' %}">Logout</a></li>
+                                    {% else %}
+                                        <li><a href="{% url 'register' %}">Register</a></li>
+                                        <li><a href="{% url 'login' %}">Login</a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                            <li><a href="{% url 'index' %}">Explore</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="log">
+        <form method="POST" action="{% url 'login' %}?next={{ request.GET.next }}">
+            {% csrf_token %}
+            <div class="main">
+                <h1>Login</h1>
+                <p>Please fill in this form to log into your account.</p>
+                <hr>
+
+                {% if messages %}
+                    <div class="alert alert-info">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Change 'email' to 'username' -->
+                <label for="username"><b>Username</b></label>
+                <input type="text" placeholder="Enter Username" name="username" id="username" required>
+
+                <!-- Change 'psw' to 'password' -->
+                <label for="password"><b>Password</b></label>
+                <input type="password" placeholder="Enter Password" name="password" id="password" required>
+                <hr>
+
+                <button type="submit" class="registerbtn">Login</button>
+
+                <div class="container signin">
+                    <p>Don't have an account? <a href="{% url 'register' %}">Create one here</a>.</p>
+                </div>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,344 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="author" content="Mohamed">
+    <meta name="description" content="Front-end Development">
+    <meta name="keywords" content="HTML,CSS,BOOTSTRAP">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+    <title>{% block title %}MyShop ECOMMERCE WEBSITE{% endblock %}</title>
+    
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="{% static 'myapp/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/font-awesome.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/Myshop.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/owl-carousel.css' %}">
+    <link rel="stylesheet" href="{% static 'myapp/css/lightbox.css' %}">
+</head>
+<body>
+    <header class="header-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <nav class="main-nav">
+                        <a href="{% url 'index' %}" class="logo">
+                            <img src="{% static 'myapp/images/logo.png' %}" alt="Logo">
+                        </a>
+
+                       
+
+
+
+                        <ul class="nav">
+                            <li><a href="{% url 'index' %}">Home</a></li>
+                            <li><a href="{% url 'men' %}">Men</a></li>
+                            <li><a href="{% url 'women' %}">Women</a></li>
+                            <li><a href="{% url 'kids' %}">Kids</a></li>
+                            <li class="submenu">
+                                <a href="#">Pages</a>
+                                <ul class="no-bullets">
+                                    <li><a href="{% url 'about' %}">About us</a></li>
+                                    <li><a href="{% url 'products' %}">Products</a></li>
+                                    <li><a href="{% url 'contact' %}">Contact us</a></li>
+                                </ul>
+                            </li>
+
+
+                            <li class="submenu">
+                                <a href="#">Features</a>
+                                <ul class="no-bullets">
+                                    {% if user.is_authenticated %}
+                                        <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                                        <li><a href="{% url 'logout' %}">Logout</a></li>
+                                    {% else %}
+                                        <li><a href="{% url 'register' %}">Register</a></li>
+                                        <li><a href="{% url 'login' %}">Login</a></li>
+                                    {% endif %}
+                                </ul>
+                            </li>
+                            
+
+
+                            <li><a href="{% url 'index' %}">Explore</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        {% block content %}
+        
+       <section>
+
+        <div class="main-banner" id="top">
+         <div class="container-fluid">
+             <div class="row">
+                 <div class="col-lg-6">
+                     <div class="left-content">
+                         <div class="thumb">
+                             <div class="inner-content">
+                                 <h4>WE ARE DIGITAL COMPANY</h4>
+                         
+                                 <div class="main-border-button">
+                                     <span class="border">
+                                     <a class="now">Purchase Now</a> </span>
+                                 </div>
+                             </div>
+                             <img src="{% static 'myapp/images/left-banner-image.jpg' %}" alt="">
+                         </div>
+                     </div>
+                 </div>
+ 
+ 
+                 <div class="col-lg-6">
+                     <div class="right-content">
+                         <div class="row">
+                             <div class="col-lg-6">
+                                 <div class="right-first-image">
+                                     <div class="thumb">
+                                         <div class="inner-content">
+                                             <h4>Women</h4>
+                                             <span>Best Clothes For Women</span>
+                                         </div>
+                                         <img src="{% static 'myapp/images/baner-right-image-01.jpg' %}" alt="">
+                                     </div>
+                                 </div>
+                             </div>
+ 
+                             <div class="col-lg-6">
+                                 <div class="right-first-image">
+                                     <div class="thumb">
+                                         <div class="inner-content">
+                                             <h4>Men</h4>
+                                             <span>Best Clothes For Men</span>
+                                         </div>
+                                         <img src="{% static 'myapp/images/baner-right-image-02.jpg' %}" alt="">
+                                     </div>
+                                 </div>
+                             </div>
+ 
+                             <div class="col-lg-6">
+                                 <div class="right-first-image">
+                                     <div class="thumb">
+                                         <div class="inner-content">
+                                             <h4>Kids</h4>
+                                             <span>Best Clothes For Kids</span>
+                                         </div>
+                                         <img src="{% static 'myapp/images/baner-right-image-03.jpg' %}" alt="">
+                                     </div>
+                                 </div>
+                             </div>
+ 
+                             <div class="col-lg-6">
+                                 <div class="right-first-image">
+                                     <div class="thumb">
+                                         <div class="inner-content">
+                                             <h4>Accessories</h4>
+                                             <span>Best Trend Accessories</span>
+                                         </div>
+                                         <img src="{% static 'myapp/images/baner-right-image-04.jpg' %}" alt="">
+                                     </div>
+                                 </div>
+                             </div>
+             </div >
+         </div>
+    </div>
+ 
+ 
+ </section>
+ 
+ 
+ 
+ <section>
+   <div class="men">
+       <h4>Men's Latest</h4>
+       <section class="product-cards">
+           <div class="card">
+               <div class="image-container">
+                 <img src="{% static 'myapp/images/men-01.jpg' %}" alt="Classic Spring">
+               </div>
+               <h4>Classic Spring</h4>
+               <p>$120.00</p>
+               <div class="rating">★★★★★</div>
+           </div>
+ 
+           <div class="card">
+               <div class="image-container">
+                 <img src="{% static 'myapp/images/men-02.jpg' %}" alt="Classic Spring">
+               </div>
+               <h4>Classic Spring</h4>
+               <p>$120.00</p>
+               <div class="rating">★★★★★</div>
+           </div>
+ 
+           <div class="card">
+               <div class="image-container">
+                 <img src="{% static 'myapp/images/men-03.jpg' %}" alt="Air Force 1 X">
+               </div>
+               <h4>Air Force 1 X</h4>
+               <p>$90.00</p>
+               <div class="rating">★★★★★</div>
+           </div>
+       </section>
+ 
+       <!-- Single "Shop Now" Button After All Products -->
+       <div class="shop-now-container">
+           <a href="{% url 'men' %}" class="btn btn-primary">Shop Now</a>
+       </div>
+   </div>
+ </section>
+ 
+ 
+ <section>
+     <div class="men">
+       <h4>Women's Latest</h4>
+       <section class="product-cards">
+           <div class="card">
+             <div class="image-container">
+                 <img src="{% static 'myapp/images/women-01.jpg' %}" alt="Classic Dress">
+              
+             </div>
+             <h4>Classic Dress</h4>
+             <p>$120.00</p>
+             <div class="rating">
+               ★★★★★
+             </div>
+           </div>
+           <div class="card">
+             <div class="image-container">
+                 <img src="{% static 'myapp/images/women-02.jpg' %}" alt="Classic Jacket">
+               
+             </div>
+             <h4>Classic Jacket</h4>
+             <p>$120.00</p>
+             <div class="rating">
+               ★★★★★
+             </div>
+           </div>
+           <div class="card">
+             <div class="image-container">
+                 <img src="{% static 'myapp/images/women-03.jpg' %}" alt="Air Force jacket">
+             </div>
+             <h4>Air Force jacket</h4>
+             <p>$120.00</p>
+             <div class="rating">
+               ★★★★★
+             </div>
+           </div>
+         </section>
+ 
+         <div class="shop-now-container">
+           <a href="{% url 'women' %}" class="btn btn-primary">Shop Now</a>
+       </div>
+   </div>
+   
+   </section>
+ 
+   <section>
+     <div class="men">
+       <h4>Kids's Latest</h4>
+       <section class="product-cards">
+           <div class="card">
+             <div class="image-container">
+                 <img src="{% static 'myapp/images/kid-01.jpg' %}" alt="Classic Spring">
+              
+             </div>
+             <h4>Classic Dress</h4>
+             <p>$120.00</p>
+             <div class="rating">
+               ★★★★★
+             </div>
+           </div>
+           <div class="card">
+             <div class="image-container">
+                 <img src="{% static 'myapp/images/kid-02.jpg' %}" alt="Classic Spring">
+               
+             </div>
+             <h4>Classic Jacket</h4>
+             <p>$120.00</p>
+             <div class="rating">
+               ★★★★★
+             </div>
+           </div>
+           <div class="card">
+             <div class="image-container">
+                 <img src="{% static 'myapp/images/kid-03.jpg' %}" alt="Air Force 1 X">
+             </div>
+             <h4>Air Force jacket</h4>
+             <p>$90.00</p>
+             <div class="rating">
+               ★★★★★
+             </div>
+           </div>
+         </section>
+ 
+         <div class="shop-now-container">
+           <a href="{% url 'kids' %}" class="btn btn-primary">Shop Now</a>
+       </div>
+   </div>
+   
+   </section>
+ 
+
+        {% endblock %}
+    </main>
+    
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h2>MYSHOP</h2>
+                </div>
+                <div class="col-md-3">
+                    <h5>About Us</h5>
+                    <p>MYSHOP is a leading platform that provides e-commerce products along with their prices.</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li>Email: info@myshop.com</li>
+                        <li>Phone: +91123456789</li>
+                        <li>Address: LD college, Ahmedabad, India</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 Your Website. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <ul class="list-inline footer-links">
+                        <li class="list-inline-item"><a href="#">Privacy Policy</a></li>
+                        <li class="list-inline-item"><a href="#">Terms of Service</a></li>
+                        <li class="list-inline-item"><a href="#">Sitemap</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="{% static 'myapp/js/jquery-2.1.0.min.js' %}"></script>
+    <script src="{% static 'myapp/js/popper.js' %}"></script>
+    <script src="{% static 'myapp/js/bootstrap.min.js' %}"></script>
+    
+    <script>
+        function getCSRFToken() {
+            return document.cookie.split('; ')
+                .find(row => row.startsWith('csrftoken='))
+                ?.split('=')[1] || '';
+        }
+
+
+
+
+
+
+    </script>
+</body>
+</html>

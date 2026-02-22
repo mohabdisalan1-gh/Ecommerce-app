@@ -1,0 +1,281 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Women</title>
+        <meta charset="utf-8">
+        <meta name="author" content="Mohamed">
+        <meta name="description" content="Front-end Development">
+        <meta name="keywords"  content="HTML,CSS,BOOTSTRAP">
+        <meta name="viewport" content="width=device-width , initial-scale=1">
+        <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+        
+
+        <link rel="stylesheet" type="text/css" href="{% static 'myapp/css/bootstrap.min.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'myapp/css/font-awesome.css' %}">
+<link rel="stylesheet" href="{% static 'myapp/css/Myshop.css' %}">
+<link rel="stylesheet" href="{% static 'myapp/css/owl-carousel.css' %}">
+<link rel="stylesheet" href="{% static 'myapp/css/lightbox.css' %}">
+
+
+<style>
+    .add-to-cart {
+     font-size: 14px;
+     padding: 8px 16px;
+     background-color: #28a745;
+     color: white;
+     border: none;
+     border-radius: 5px;
+     cursor: pointer;
+     display: inline-block;
+     margin-top: 10px;
+    
+ }
+ 
+ 
+     .add-to-cart:hover {
+         background-color: #218838; /* Darker green on hover */
+     }
+ </style>
+
+
+
+    </head>
+<body>
+
+    <header class="header-area ">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                  <nav class="main-nav">
+                    <a href="{% url 'index' %}" class="logo">
+                        <img src="{% static 'myapp/images/logo.png' %}" alt="Logo">
+                    </a>
+                    <ul class="nav">
+                        <li><a href="{% url 'index' %}">Home</a></li>
+                        <li><a href="{% url 'men' %}">Men</a></li>
+                        <li><a href="{% url 'women' %}">Women</a></li>
+                        <li><a href="{% url 'kids' %}">Kids</a></li>
+                        <li class="submenu"><a href="#">Pages</a>
+                            <ul class="no-bullets">
+                                <li><a href="{% url 'about' %}">About us</a></li>
+                                <li><a href="{% url 'products' %}">Products</a></li>
+                                <li><a href="{% url 'contact' %}">Contact us</a></li>
+                            </ul>
+                        </li>
+                        <li class="submenu">
+                            <a href="#">Features</a>
+                            <ul class="no-bullets">
+                                {% if user.is_authenticated %}
+                                    <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                                    <li><a href="{% url 'logout' %}">Logout</a></li>
+                                {% else %}
+                                    <li><a href="{% url 'register' %}">Register</a></li>
+                                    <li><a href="{% url 'login' %}">Login</a></li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                        <li><a href="{% url 'index' %}">Explore</a></li>
+                    </ul>
+                </nav>
+                
+                </div>
+            </div>
+        </div>
+
+   </header>
+
+
+
+   <section>
+    <div class="men">
+      <h4>Women's Latest</h4>
+      <section class="product-cards">
+          <div class="card">
+            <div class="image-container">
+              <img src="{% static 'myapp/images/women-01.jpg' %}" alt="Classic Dress">
+             
+            </div>
+            <h4>Classic Dress</h4>
+            <p>₹120.00</p>
+
+            <button class="add-to-cart" onclick="addToCart('women-01', 'Classic Dress', 120)">
+                Add to Cart
+            </button>
+            
+          </div>
+          <div class="card">
+            <div class="image-container">
+              <img src="{% static 'myapp/images/women-02.jpg' %}" alt="Classic Jacket">
+              
+            </div>
+            <h4>Classic Jacket</h4>
+            <p>₹120.00</p>
+
+            <button class="add-to-cart" onclick="addToCart('women-02', 'Classic Jacket', 120)">
+                Add to Cart
+            </button>
+            
+          </div>
+          <div class="card">
+            <div class="image-container">
+              <img src="{% static 'myapp/images/women-03.jpg' %}" alt="Air Force jacket">
+            </div>
+            <h4>Air Force jacket</h4>
+            <p>₹120.00</p>
+
+            <button class="add-to-cart" onclick="addToCart('women-03', 'Air Force jacket', 120)">
+                Add to Cart
+            </button>
+            
+          </div>
+        </section>
+
+
+
+
+
+        <section class="product-cards">
+            <div class="card">
+              <div class="image-container">
+                <img src="{% static 'myapp/images/women-01.jpg' %}" alt="Classic Dress">
+               
+              </div>
+              <h4>Well Dress</h4>
+              <p>₹120.00</p>
+  
+              <button class="add-to-cart" onclick="addToCart('women-04', 'Well Dress', 120)">
+                  Add to Cart
+              </button>
+              
+            </div>
+            <div class="card">
+              <div class="image-container">
+                <img src="{% static 'myapp/images/instagram-01.jpg' %}" alt="Classic Jacket">
+                
+              </div>
+              <h4>My Jacket</h4>
+              <p>₹120.00</p>
+  
+              <button class="add-to-cart" onclick="addToCart('women-05', 'My Jacket', 120)">
+                  Add to Cart
+              </button>
+              
+            </div>
+            <div class="card">
+              <div class="image-container">
+                <img src="{% static 'myapp/images/instagram-03.jpg' %}" alt="Air Force jacket">
+              </div>
+              <h4>Air jacket</h4>
+              <p>₹200.00</p>
+  
+              <button class="add-to-cart" onclick="addToCart('women-06', 'Air jacket', 200)">
+                  Add to Cart
+              </button>
+              
+            </div>
+          </section>
+
+
+
+
+
+  </div>
+  
+  </section>
+
+
+
+  <script>
+    function addToCart(productId, productName, productPrice) {
+        fetch("{% url 'add_to_cart' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": getCSRFToken(),
+            },
+            body: JSON.stringify({
+                product_id: productId,
+                product_name: productName,
+                product_price: productPrice,
+                quantity: 1
+            }),
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                alert(`${productName} added to cart!`);
+                window.location.href = "{% url 'cart' %}";  // Redirect to cart page
+            }
+        })
+        .catch(error => console.error("Error:", error));
+    }
+
+    function getCSRFToken() {
+        return document.querySelector("[name=csrfmiddlewaretoken]")?.value || "";
+    }
+</script>
+
+
+<form id="csrf-token-form">
+    {% csrf_token %}
+</form>
+
+
+
+
+
+  <footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <h2>MYSHOP</h2>
+            </div>
+            <div class="col-md-3">
+                <h5>About Us</h5>
+                <p>
+                    MYSHOP is a leading platform
+                    that provides e-commerce products 
+                    along with their prices.
+               </p>
+            </div>
+            <div class="col-md-3">
+                <h5>Contact Us</h5>
+                <ul class="list-unstyled">
+                    <li>Email: info@myshop.com</li>
+                    <li>Phone: +91123456789</li>
+                    <li>Address: LD college, Ahmedabad, India</li>
+                </ul>
+            </div>
+            
+        </div>
+        <hr>
+        <div class="row">
+            <div class="col-md-6">
+                <p>&copy; 2024 Your Website. All rights reserved.</p>
+            </div>
+            <div class="col-md-6 text-end">
+                <ul class="list-inline footer-links">
+                    <li class="list-inline-item">
+                        <a href="#">Privacy Policy</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="#">Terms of Service</a>
+                    </li>
+                    <li class="list-inline-item">
+                        <a href="#">Sitemap</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+</body>
+
+</html>
+
+    

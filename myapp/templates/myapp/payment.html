@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Page</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/bootstrap.min.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .payment-container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #f8f9fa;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .btn-success {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 15px;
+        }
+        .btn-success:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Payment Details</h2>
+    <div class="payment-container">
+        <form method="post" action="{% url 'place_order' %}">
+            {% csrf_token %}
+            <label>Card Number</label>
+            <input type="text" placeholder="1234 5678 9012 3456" required>
+
+            <label>Expiry Date</label>
+            <input type="text" placeholder="MM/YY" required>
+
+            <label>CVV</label>
+            <input type="text" placeholder="123" required>
+
+            <label>Billing Address</label>
+            <input type="text" placeholder="123 Main St, City, Country" required>
+
+            <button type="submit" class="btn-success">Complete Payment</button>
+        </form>
+    </div>
+
+</body>
+</html>

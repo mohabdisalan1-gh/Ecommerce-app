@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="{% static 'myapp/css/bootstrap.min.css' %}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f8f9fa;
+        }
+        .cart-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-remove {
+            background-color: #dc3545;
+            color: white;
+            border-radius: 5px;
+        }
+        .btn-remove:hover {
+            background-color: #c82333;
+        }
+        .btn-shopping {
+            background-color: #28a745;
+            color: white;
+            border-radius: 5px;
+        }
+        .btn-shopping:hover {
+            background-color: #218838;
+        }
+        .total-container {
+            text-align: right;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Shopping Cart</h2>
+    {% if cart %}
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Price (₹)</th>
+            <th>Quantity</th>
+            <th>Subtotal (₹)</th>
+            <th>Action</th>
+        </tr>
+        {% for key, item in cart.items %}
+        <tr id="row-{{ key }}">  <!-- ✅ Add unique row ID -->
+            <td>{{ item.name }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>
+                <input type="number" value="{{ item.quantity }}" min="1"
+                       onchange="updateCart('{{ key }}', this.value)">
+            </td>
+            <td>₹{% widthratio item.price 1 item.quantity %}</td> <!-- Corrected subtotal -->
+            <td>
+                <button class="btn btn-remove" onclick="removeFromCart('{{ key }}')">Remove</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- Total Price -->
+    <div class="total-container">
+        Total: ₹<span id="totalPrice">0.00</span>
+    </div>
+
+{% else %}
+    <p>Your cart is empty.</p>
+{% endif %}
+
+<div class="cart-actions">
+    <a href="{% url 'index' %}" class="btn btn-shopping">Continue Shopping</a>
+    {% if cart %}
+    <a href="{% url 'login' %}?next={% url 'checkout' %}" class="btn btn-primary">
+        Proceed to Order
+    </a>
+{% endif %}
+</div>
+
+<script>
+
+    function getCSRFToken() {
+        return document.cookie.split('; ').find(row => row.startsWith('csrftoken='))?.split('=')[1];
+    }
+    
+    function removeFromCart(productId) {
+            fetch("{% url 'remove_from_cart' %}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCSRFToken(),
+                },
+                body: JSON.stringify({ product_id: productId }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById("row-" + productId).remove(); // ✅ Remove row instantly
+                    calculateTotal(); // ✅ Update total
+                } else {
+                    alert("Error removing product.");
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        }
+    
+        function updateCart(productId, quantity) {
+            fetch("{% url 'update_cart' %}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCSRFToken(),
+                },
+                body: JSON.stringify({ product_id: productId, quantity: quantity }),
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert("Cart updated!");
+                location.reload();
+            })
+            .catch(error => console.error("Error:", error));
+        }
+    
+        // Calculate total price
+        function calculateTotal() {
+            let total = 0;
+            document.querySelectorAll("tr").forEach(row => {
+                let price = parseFloat(row.cells[1]?.innerText.replace("₹", "")) || 0;
+                let quantity = parseInt(row.cells[2]?.querySelector("input")?.value) || 0;
+                total += price * quantity;
+            });
+            document.getElementById("totalPrice").innerText = total.toFixed(2);
+        }
+    
+        window.onload = calculateTotal;
+    </script>
+    
+
+</body>
+</html>

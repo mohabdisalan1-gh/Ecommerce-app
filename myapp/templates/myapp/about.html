@@ -1,0 +1,363 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="eng">
+
+    <head>
+
+        <meta charset="utf-8">
+        <meta name="author" content="Mohamed">
+        <meta name="description" content="Front-end Development">
+        <meta name="keywords"  content="HTML,CSS,BOOTSTRAP">
+        <meta name="viewport" content="width=device-width , initial-scale=1">
+        <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+        
+        <title>About us</title>
+
+        <!--More CSS FILES-->
+<link rel="stylesheet" type="text/css" href="{% static 'myapp/css/bootstrap.min.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'myapp/css/font-awesome.css' %}">
+<link rel="stylesheet" href="{% static 'myapp/css/Myshop.css' %}">
+<link rel="stylesheet" href="{% static 'myapp/css/owl-carousel.css' %}">
+<link rel="stylesheet" href="{% static 'myapp/css/lightbox.css' %}">
+
+
+<style>
+    /* Common Styles */
+    .about, .team {
+        padding: 40px 20px;
+        font-family: Arial, sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    .about h1, .team h1 {
+        text-align: center;
+        font-size: 36px;
+        margin-bottom: 30px;
+        color: #333;
+    }
+
+    /* About Section */
+    .about-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .about-img img {
+        width: 100%;
+        max-width: 400px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .about-info > div {
+        max-width: 500px;
+    }
+
+    .about-info p {
+        font-size: 16px;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .about-info button {
+        margin-top: 15px;
+        padding: 10px 20px;
+        background-color: #28a745;
+        border: none;
+        border-radius: 5px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .about-info button:hover {
+        background-color: #218838;
+    }
+
+    /* Team Section */
+    .team-cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .card {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 280px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+        text-align: center;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-img img {
+        width: 100%;
+        height: 250px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .card-info {
+        padding: 20px;
+        background-color: #fff;
+    }
+
+    .card-name {
+        font-size: 22px;
+        font-weight: bold;
+        margin: 10px 0 5px;
+        color: #333;
+    }
+
+    .card-role {
+        font-size: 16px;
+        color: #777;
+        margin-bottom: 10px;
+    }
+
+    .card-email {
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 15px;
+    }
+
+    .card-info p {
+        margin: 0;
+    }
+
+    .button {
+        background-color: #007bff;
+        border: none;
+        padding: 10px 20px;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .button:hover {
+        background-color: #0056b3;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .about-info {
+            flex-direction: column;
+            text-align: center;
+        }
+        .about-img, .about-info > div {
+            max-width: 100%;
+        }
+        .team-cards {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
+    
+
+
+
+
+
+
+
+
+    </head>
+    
+
+    <body>
+
+
+        <header class="header-area ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <nav class="main-nav">
+                            <a href="{% url 'index' %}" class="logo">
+                                <img src="{% static 'myapp/images/logo.png' %}" alt="Logo">
+                            </a>
+                            <ul class="nav">
+                                <li><a href="{% url 'index' %}">Home</a></li>
+                                <li><a href="{% url 'men' %}">Men</a></li>
+                                <li><a href="{% url 'women' %}">Women</a></li>
+                                <li><a href="{% url 'kids' %}">Kids</a></li>
+                                <li class="submenu"><a href="#">Pages</a>
+                                    <ul class="no-bullets">
+                                        <li><a href="{% url 'about' %}">About us</a></li>
+                                        <li><a href="{% url 'products' %}">Products</a></li>
+                                        <li><a href="{% url 'contact' %}">Contact us</a></li>
+                                    </ul>
+                                </li>
+
+                                <li class="submenu">
+                                    <a href="#">Features</a>
+                                    <ul class="no-bullets">
+                                        {% if user.is_authenticated %}
+                                            <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                                            <li><a href="{% url 'logout' %}">Logout</a></li>
+                                        {% else %}
+                                            <li><a href="{% url 'register' %}">Register</a></li>
+                                            <li><a href="{% url 'login' %}">Login</a></li>
+                                        {% endif %}
+                                    </ul>
+                                </li>
+
+                                <li><a href="{% url 'index' %}">Explore</a></li>
+                            </ul>
+                        </nav>
+                        
+                    </div>
+                </div>
+            </div>
+    
+       </header>
+
+       
+
+        <section class="about">
+            <h1>About Us</h1>
+            <p style="font-weight: bold">
+                MYSHOP Online Shopping...
+              </p>
+            <div class="about-info">
+                <div class="about-img">
+                    <img src="{% static 'myapp/images/logo.png' %}" alt="myshop">
+                    
+                </div>
+                <div>
+                <p> MYSHOP is typically a template-based e-commerce solution or project idea often found 
+                    in web development tutorials or themes marketplaces. It’s designed as a fully responsive, 
+                    visually appealing online shop that supports multiple product categories and features.
+                </p>
+                    <button>Read More...</button>
+                </div>
+            </div>
+        </section>
+    
+        <section class="team">
+            <h1>Meet Our Team</h1>
+            <div class="team-cards">
+              
+                <!-- Cards here -->
+                <!-- Card 1 -->
+              
+                <div class="card">
+                    <div class="card-img">
+                        <img src="{% static 'myapp/images/team-member-01.jpg' %}" alt="">
+                       
+                    </div>
+                    <div class="card-info">
+                        <h2 class="card-name">Jane</h2>
+                        <p class="card-role">CEO and Founder</p>
+                        <p class="card-email">jane@myshop.com</p>
+                        <p><button class="button">Contact</button></p>
+                    </div>
+                </div>
+    
+                <!-- Card 2 -->
+              
+                <div class="card">
+                    <div class="card-img">
+                        <img src="{% static 'myapp/images/team-member-02.jpg' %}" alt="">
+                    </div>
+                    <div class="card-info">
+                        <h2 class="card-name">Miller</h2>
+                        <p class="card-role">Co-Founder</p>
+                        <p class="card-email">Miller@myshop.com</p>
+                        <p><button class="button">Contact</button></p>
+                    </div>
+                </div>
+              
+                <!-- Card 3 -->
+              
+                <div class="card">
+                    <div class="card-img">
+                        <img src="{% static 'myapp/images/team-member-03.jpg' %}" alt="">
+                    </div>
+                    <div class="card-info">
+                        <h2 class="card-name">Joe</h2>
+                        <p class="card-role">Co-Founder</p>
+                        <p class="card-email">Joe@myshop.com</p>
+                        <p><button class="button">Contact</button></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+
+
+        
+    </body>
+
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h2>MYSHOP</h2>
+                </div>
+                <div class="col-md-3">
+                    <h5>About Us</h5>
+                    <p>
+                        MYSHOP is a leading platform
+                        that provides e-commerce products 
+                        along with their prices.
+                   </p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li>Email: info@myshop.com</li>
+                        <li>Phone: +91123456789</li>
+                        <li>Address: LD college, Ahmedabad, India</li>
+                    </ul>
+                </div>
+                
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 Your Website. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <ul class="list-inline footer-links">
+                        <li class="list-inline-item">
+                            <a href="#">Privacy Policy</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#">Terms of Service</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#">Sitemap</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+ <!-- jQuery -->
+ <script src="assets/js/jquery-2.1.0.min.js"></script>
+
+ <!-- Bootstrap -->
+ <script src="assets/js/popper.js"></script>
+ <script src="assets/js/bootstrap.min.js"></script>
+</html>

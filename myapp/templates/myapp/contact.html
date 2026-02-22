@@ -1,0 +1,167 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="eng">
+
+    <head>
+
+        <meta charset="utf-8">
+        <meta name="author" content="Mohamed">
+        <meta name="description" content="Front-end Development">
+        <meta name="keywords"  content="HTML,CSS,BOOTSTRAP">
+        <meta name="viewport" content="width=device-width , initial-scale=1">
+        <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+        
+        <title>Contact Us</title>
+
+        <!--More CSS FILES-->
+        <link rel="stylesheet" type="text/css" href="{% static 'myapp/css/bootstrap.min.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'myapp/css/font-awesome.css' %}">
+<link rel="stylesheet" href="{% static 'myapp/css/Myshop.css' %}">
+<link rel="stylesheet" href="{% static 'myapp/css/owl-carousel.css' %}">
+<link rel="stylesheet" href="{% static 'myapp/css/lightbox.css' %}">
+
+    </head>
+    
+
+    <body>
+
+       <header class="header-area ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <nav class="main-nav">
+                            <a href="{% url 'index' %}" class="logo">
+                                <img src="{% static 'myapp/images/logo.png' %}" alt="Logo">
+                            </a>
+                            <ul class="nav">
+                                <li><a href="{% url 'index' %}">Home</a></li>
+                                <li><a href="{% url 'men' %}">Men</a></li>
+                                <li><a href="{% url 'women' %}">Women</a></li>
+                                <li><a href="{% url 'kids' %}">Kids</a></li>
+                                <li class="submenu"><a href="#">Pages</a>
+                                    <ul class="no-bullets">
+                                        <li><a href="{% url 'about' %}">About us</a></li>
+                                        <li><a href="{% url 'products' %}">Products</a></li>
+                                        <li><a href="{% url 'contact' %}">Contact us</a></li>
+                                    </ul>
+                                </li>
+                                <li class="submenu">
+                                    <a href="#">Features</a>
+                                    <ul class="no-bullets">
+                                        {% if user.is_authenticated %}
+                                            <li><a href="{% url 'my_orders' %}">My Orders</a></li>
+                                            <li><a href="{% url 'logout' %}">Logout</a></li>
+                                        {% else %}
+                                            <li><a href="{% url 'register' %}">Register</a></li>
+                                            <li><a href="{% url 'login' %}">Login</a></li>
+                                        {% endif %}
+                                    </ul>
+                                </li>
+                                <li><a href="{% url 'index' %}">Explore</a></li>
+                            </ul>
+                        </nav>
+                        
+                    </div>
+                </div>
+            </div>
+       </header>
+
+       <header>
+        <h1>Contact Us</h1>
+        <p>We’d love to hear from you! Reach out to us with your questions or feedback.</p>
+      </header>
+        
+     
+      
+      <section class="contact-info">
+        <div>
+          <h2>Contact Information</h2>
+          <p><strong>Email:</strong> support@hexashop.com</p>
+          <p><strong>Phone:</strong> +91-123-456-7890</p>
+          <p><strong>Address:</strong> 123 E-Commerce Street, New Delhi, India</p>
+        </div>
+        <div>
+          <h2>Customer Support Hours</h2>
+          <p><strong>Monday to Friday:</strong> 9:00 AM – 6:00 PM (IST)</p>
+          <p><strong>Saturday:</strong> 10:00 AM – 4:00 PM (IST)</p>
+          <p><strong>Sunday:</strong> Closed</p>
+        </div>
+      </section>
+    
+      <section class="contact-form">
+        <h2>Send Us a Message</h2>
+        <form action="#" method="post">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your Name" required>
+    
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="Your Email" required>
+    
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Subject (Optional)">
+    
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Your Message" required></textarea>
+    
+          <button type="submit">Send Message</button>
+        </form>
+      </section>
+
+
+    </body>
+
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h2>MYSHOP</h2>
+                </div>
+                <div class="col-md-3">
+                    <h5>About Us</h5>
+                    <p>
+                        MYSHOP is a leading platform
+                        that provides e-commerce products 
+                        along with their prices.
+                   </p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li>Email: info@myshop.com</li>
+                        <li>Phone: +91123456789</li>
+                        <li>Address: LD college, Ahmedabad, India</li>
+                    </ul>
+                </div>
+                
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2024 Your Website. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <ul class="list-inline footer-links">
+                        <li class="list-inline-item">
+                            <a href="#">Privacy Policy</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#">Terms of Service</a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="#">Sitemap</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+ <!-- jQuery -->
+ <script src="assets/js/jquery-2.1.0.min.js"></script>
+
+ <!-- Bootstrap -->
+ <script src="assets/js/popper.js"></script>
+ <script src="assets/js/bootstrap.min.js"></script>
+</html>
